@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.12"
 
 [[package]]
@@ -435,6 +435,7 @@ name = "django-widgy-blog"
 version = "0.2.4.dev0"
 source = { editable = "." }
 dependencies = [
+    { name = "django" },
     { name = "django-extensions" },
     { name = "django-widgy" },
 ]
@@ -449,7 +450,8 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "django-extensions", specifier = ">=4.1" },
+    { name = "django", specifier = ">=3.2,<5.0" },
+    { name = "django-extensions", specifier = ">=3.2.3" },
     { name = "django-widgy", git = "https://github.com/fusionbox/django-widgy.git?branch=upgrades" },
 ]
 
