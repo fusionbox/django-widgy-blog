@@ -36,6 +36,15 @@ this tutorial_ if this is not the case.)
 
 5.  That's it. Log in to the admin center and start adding blog posts!
 
+Running the tests
+-----------------
+
+The tests run against the minimal project in ``tests/``, on SQLite unless
+``DATABASE_URL`` says otherwise::
+
+    $ uv sync
+    $ uv run pytest
+
 .. _django-widgy: https://github.com/fusionbox/django-widgy
 .. _tutorial: http://docs.wid.gy/en/latest/tutorials/widgy-mezzanine-tutorial.html
 .. _urlconf_include: http://docs.wid.gy/en/latest/tutorials/widgy-mezzanine-tutorial.html#urlconf-include

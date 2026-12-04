@@ -4,7 +4,10 @@ CHANGES
 0.2.4 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- Fix tags (and any other many-to-many layout field) being discarded when
+  a blog post is first created in the admin.
+- Fix indexing a blog post that has no summary.
+- Added a test suite.
 
 
 0.2.3 (2019-07-15)

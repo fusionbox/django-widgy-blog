@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load widgy_tags %}
+{# widgy_blog leaves the layout's template to the site; this is a minimal one. #}
+{% block content %}
+<article>
+  <h1>{{ self.title }}</h1>
+  {% for child in self.get_children %}{% render child %}{% endfor %}
+</article>
+{% endblock %}
