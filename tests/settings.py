@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     'treebeard',
     'compressor',
     'django_extensions',
+    'haystack',
 
     'widgy',
     'widgy.contrib.widgy_mezzanine',
@@ -130,6 +131,14 @@ TEMPLATES = [
         },
     },
 ]
+
+# The simple backend needs no search server. The tests exercise the index
+# class directly rather than running searches.
+HAYSTACK_CONNECTIONS = {
+    'default': {
+        'ENGINE': 'haystack.backends.simple_backend.SimpleEngine',
+    },
+}
 
 # Widgy Settings
 WIDGY_MEZZANINE_SITE = 'tests.widgy_config.widgy_site'

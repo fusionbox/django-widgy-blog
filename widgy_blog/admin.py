@@ -1,7 +1,7 @@
 from functools import partial
 
 from django.contrib import admin
-from django.core.exceptions import ObjectDoesNotExist
+from django.core.exceptions import FieldDoesNotExist, ObjectDoesNotExist
 from django.forms.models import modelform_factory
 from django.contrib.admin.views.main import ChangeList
 from django.forms.models import model_to_dict
@@ -139,19 +139,29 @@ class BlogAdmin(WidgyAdmin):
 
         return super(BlogAdmin, self).get_form(request, obj, **kwargs)
 
+    def is_layout_m2m_field(self, field_name):
+        try:
+            return bool(self.layout_model._meta.get_field(field_name).many_to_many)
+        except FieldDoesNotExist:
+            return False
+
     def save_model(self, request, obj, form, change):
         layout_data = dict(
             (k, v) for k, v in form.cleaned_data.items() if k in self.layout_proxy_fields
         )
         if not change:
             # adding
-            tags = layout_data.pop('tags', [])
+            # Many-to-many values can't be given to the layout's constructor,
+            # they have to be set once it has been saved.
+            m2m_data = dict(
+                (k, layout_data.pop(k)) for k in list(layout_data)
+                if self.is_layout_m2m_field(k)
+            )
             field = self.model._meta.get_field('content')
             obj.content = field.add_root(obj, layout_data)
             content = obj.content.working_copy.content
-            for field_name, value in layout_data.items():
-                if isinstance(getattr(content, field_name), Manager):
-                    getattr(content, field_name).set(value)
+            for field_name, value in m2m_data.items():
+                getattr(content, field_name).set(value)
         else:
             # editing
             content = obj.content.working_copy.content

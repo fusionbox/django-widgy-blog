@@ -374,6 +374,16 @@ wheels = [
 ]
 
 [[package]]
+name = "django-haystack"
+version = "3.4.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "django" },
+    { name = "packaging" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/08/00/2fee5c12b650bbc643f0b65ead96b6f7533f5fa76573449f814d820dda6f/django_haystack-3.4.0.tar.gz", hash = "sha256:1226a7c9ce13e1e7ead8ac83f6e87bfef4996f146ed24971fde7896115b1c530", size = 454662, upload-time = "2026-06-04T19:12:33.644Z" }
+
+[[package]]
 name = "django-polymorphic"
 version = "4.11.7"
 source = { registry = "https://pypi.org/simple" }
@@ -426,6 +436,7 @@ source = { editable = "." }
 dependencies = [
     { name = "django" },
     { name = "django-extensions" },
+    { name = "django-haystack" },
     { name = "django-widgy" },
 ]
 
@@ -441,6 +452,7 @@ dev = [
 requires-dist = [
     { name = "django", specifier = ">=3.2,<5.0" },
     { name = "django-extensions", specifier = ">=3.2.3" },
+    { name = "django-haystack", specifier = ">=3.4.0" },
     { name = "django-widgy", git = "https://github.com/fusionbox/django-widgy.git?branch=upgrades" },
 ]
 

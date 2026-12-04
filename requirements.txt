@@ -35,6 +35,7 @@ django==4.2.30
     #   django-contrib-comments
     #   django-extensions
     #   django-filer
+    #   django-haystack
     #   django-polymorphic
     #   django-treebeard
     #   django-widgy
@@ -51,6 +52,8 @@ django-extensions==4.1
     # via django-widgy-blog
 django-filer==3.6.0
     # via django-widgy
+django-haystack==3.4.0
+    # via django-widgy-blog
 django-polymorphic==4.11.7
     # via django-filer
 django-treebeard==4.8.0
@@ -90,6 +93,7 @@ oauthlib==4.0.1
 packaging==26.3
     # via
     #   black
+    #   django-haystack
     #   pytest
 parso==0.8.7
     # via jedi
