@@ -60,7 +60,7 @@ class BlogIndex(indexes.SearchIndex, indexes.Indexable):
             content = [
                 html_to_plaintext(html),
                 blog_layout.title,
-                blog_layout.summary,
+                blog_layout.summary or '',
             ]
 
             self.prepared_data['title'] = blog_layout.title
