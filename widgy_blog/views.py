@@ -281,8 +281,7 @@ class RssFeed(Feed):
         return item.title
 
     def item_pubdate(self, item):
-        # Instead of this, BlogLayout.date should be a datetime.
-        return datetime.datetime.combine(item.date, datetime.time())
+        return item.date
 
     def item_author_name(self, item):
         return item.author.get_full_name()
