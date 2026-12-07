@@ -58,7 +58,7 @@ django-polymorphic==4.11.7
     # via django-filer
 django-treebeard==4.8.0
     # via django-widgy
-django-widgy @ git+https://github.com/fusionbox/django-widgy.git@416c7481c2f5869079f9e9d61c5d3b2dfdb206de
+django-widgy @ git+https://github.com/fusionbox/django-widgy.git@d9c4ad3ca17ef20c2d0c14a7f0f926abd55c850c
     # via django-widgy-blog
 docstring-to-markdown==0.17
     # via python-lsp-server
