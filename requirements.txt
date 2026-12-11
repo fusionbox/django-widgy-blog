@@ -45,7 +45,9 @@ django==4.2.30
 django-appconf==1.2.0
     # via django-compressor
 django-compressor==4.6.0
-    # via django-widgy
+    # via
+    #   django-libsass
+    #   django-widgy
 django-contrib-comments==2.2.0
     # via mezzanine
 django-extensions==4.1
@@ -54,11 +56,13 @@ django-filer==3.6.0
     # via django-widgy
 django-haystack==3.4.0
     # via django-widgy-blog
+django-libsass==0.9
+    # via django-widgy
 django-polymorphic==4.11.7
     # via django-filer
 django-treebeard==4.8.0
     # via django-widgy
-django-widgy @ git+https://github.com/fusionbox/django-widgy.git@d9c4ad3ca17ef20c2d0c14a7f0f926abd55c850c
+django-widgy @ git+https://github.com/fusionbox/django-widgy.git@9b5ebb34a7bfc0629cd303661080fcb7ad31607b
     # via django-widgy-blog
 docstring-to-markdown==0.17
     # via python-lsp-server
@@ -81,7 +85,7 @@ iniconfig==2.3.1
 jedi==0.20.1
     # via python-lsp-server
 libsass==0.23.0
-    # via django-widgy
+    # via django-libsass
 markdown==3.11.2
     # via django-widgy
 mezzanine==6.1.1

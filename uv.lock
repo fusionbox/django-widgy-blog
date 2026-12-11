@@ -424,7 +424,7 @@ wheels = [
 [[package]]
 name = "django-widgy"
 version = "0.10.0"
-source = { git = "https://github.com/fusionbox/django-widgy.git?branch=upgrades#73037e5a40d9b87cc7cb9e41e2ff8027e2ec3f04" }
+source = { git = "https://github.com/fusionbox/django-widgy.git?branch=upgrades#9b5ebb34a7bfc0629cd303661080fcb7ad31607b" }
 dependencies = [
     { name = "beautifulsoup4" },
     { name = "bleach" },
